@@ -1,0 +1,162 @@
+.hero-banner {
+  width: 80%;
+  background-image: url("/assets/ZZZ2.png");
+  background-size: cover;
+  background-position: center;
+
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  margin: 10px auto;
+}
+
+.overlay {
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 24, 0.94) 0%,
+    rgba(34, 34, 40, 0.78) 48%,
+    rgba(34, 34, 40, 0.28) 100%
+  );
+
+  display: flex;
+  align-items: flex-end;
+}
+
+.content {
+  width: 100%;
+  padding: 40px;
+  color: white;
+}
+
+.content h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.content p {
+  max-width: 560px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #d8d8d8;
+  text-align: left;
+}
+
+/* Creator */
+.creator-section {
+  margin-top: 5rem;
+  text-align: center;
+}
+
+.creator-section h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.creator-desc {
+  display: block;
+  margin-top: 4px;
+  color: #c9b77a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.creator-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.creator-card {
+  width: 210px;
+  padding: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: linear-gradient(180deg, rgba(18, 18, 20, 0.95), rgba(8, 8, 10, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  scale: 1;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+
+.creator-card:hover {
+  background: linear-gradient(180deg, rgba(18, 18, 20, 1), rgba(8, 8, 10, 1));
+  scale: 1.02;
+  transition: all 0.2s ease;
+}
+
+.creator-card img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.creator-info h4 {
+  margin: 0 0 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.creator-social {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.discord {
+  background: #5865f2;
+  color: white;
+}
+
+.github {
+  background: #24292e;
+  color: white;
+}
+
+.facebook {
+  background: #1877f2;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    min-height: auto;
+  }
+
+  .overlay {
+    align-items: center;
+  }
+
+  .content {
+    padding: 28px;
+  }
+
+  .content h1 {
+    font-size: 2.2rem;
+  }
+
+  .creator-card {
+    width: 100%;
+  }
+}

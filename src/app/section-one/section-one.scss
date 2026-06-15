@@ -1,0 +1,44 @@
+.section-one {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: white;
+  background: #05070c;
+}
+
+.background-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+
+  filter: brightness(0.45) saturate(0.85);
+  z-index: 0;
+}
+
+.section-one::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at center, rgba(0, 229, 255, 0.16), transparent 35%),
+    linear-gradient(180deg, rgba(5, 7, 12, 0.2), rgba(5, 7, 12, 0.88));
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+
+}

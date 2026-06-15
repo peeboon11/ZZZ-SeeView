@@ -1,0 +1,38 @@
+<section class="characters-page">
+  <div class="filter-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Search by name..."
+    />
+
+    <div class="filter-icons">
+      <button>⚡</button>
+      <button>🔥</button>
+      <button>❄</button>
+      <button>✦</button>
+      <button>🛡</button>
+      <button>⚔</button>
+    </div>
+  </div>
+
+  <div class="character-grid">
+    <article
+      class="character-card"
+      *ngFor="let character of filteredCharacters"
+    >
+      <div class="corner-icons">
+        <span>{{ character.element }}</span>
+        <span>{{ character.role }}</span>
+      </div>
+
+      <img [src]="character.image" [alt]="character.name" />
+
+      <div class="rank" [class.rank-a]="character.rank === 'A'">
+        {{ character.rank }}
+      </div>
+
+      <h3>{{ character.name }}</h3>
+    </article>
+  </div>
+</section>

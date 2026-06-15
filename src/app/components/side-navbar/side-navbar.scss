@@ -1,0 +1,155 @@
+.side-navbar {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  bottom: 8px;
+
+  width: 72px;
+  z-index: 1000;
+
+  background: rgba(8, 8, 10, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: width 0.25s ease;
+  backdrop-filter: blur(14px);
+  user-select: none;
+}
+
+.side-navbar:hover {
+  width: 260px;
+  user-select: none;
+}
+
+.nav-logo {
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-logo img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.nav-banner {
+  position: relative;
+  height: 70px;
+
+  margin: 0 0 12px;
+  border-radius: 0;
+  overflow: hidden;
+
+  opacity: 0.5;
+  transform: translateX(0);
+
+  transition: 0.25s ease;
+}
+
+.side-navbar:hover .nav-banner {
+  border-radius: 12px;
+  margin: 0 10px 12px;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.nav-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65);
+}
+
+.nav-banner span {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  user-select: none;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  user-select: none;
+  padding: 0 10px;
+}
+
+.nav-item {
+  height: 48px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  border-radius: 12px;
+
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+
+  font-weight: 800;
+  font-size: 14px;
+
+  transition: 0.2s ease;
+}
+
+.nav-item:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+  color: #111;
+  background: linear-gradient(135deg, #f7c600, #ff9f1a);
+}
+
+.icon {
+  min-width: 26px;
+  text-align: center;
+
+  font-size: 24px;
+  line-height: 1;
+}
+
+.label {
+  opacity: 0;
+  white-space: nowrap;
+  transform: translateX(-8px);
+
+  transition: 0.2s ease;
+}
+
+.side-navbar:hover .label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.nav-footer {
+  margin-top: auto;
+  padding: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.language {
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #f7c600;
+  font-weight: 900;
+}
