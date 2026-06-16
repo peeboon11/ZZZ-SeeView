@@ -107,10 +107,9 @@
 }
 
 .character-flex {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 150px));
   gap: 22px;
-  width: 100%;
   justify-content: center;
 }
 

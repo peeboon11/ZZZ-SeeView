@@ -28,11 +28,11 @@
 
       </div>
     </div>
-
-    <div class="character-flex" style="display: grid; grid-template-columns: repeat(6,0.16fr);">
+    <!-- <p>characters: {{ characters.length }}</p>
+    <p>filtered: {{ filteredCharacters.length }}</p> -->
+    <div class="character-flex">
       <div class="character-card fade-card" *ngFor="let character of filteredCharacters; let i = index"
-        [style.animation-delay.ms]="i * 80"
-        (click)="openCharacter(character)">
+        [style.animation-delay.ms]="i * 80" (click)="openCharacter(character)">
         <div class="corner-icons">
           <div class="img-container">
             <div class="element-icon">
