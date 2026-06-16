@@ -1,38 +1,58 @@
 <section class="characters-page">
-  <div class="filter-bar">
-    <input
-      type="text"
-      [(ngModel)]="searchText"
-      placeholder="Search by name..."
-    />
+  <img class="background-image" src="/assets/backgrounds/ZZZBG2.png" alt="Background" />
+  <div class="container">
+    <div class="filter-bar">
+      <input type="text" [(ngModel)]="searchText" placeholder="Search by name..." />
 
-    <div class="filter-icons">
-      <button>⚡</button>
-      <button>🔥</button>
-      <button>❄</button>
-      <button>✦</button>
-      <button>🛡</button>
-      <button>⚔</button>
+      <div class="filter-icons">
+
+        <button type="button" (click)="filterElement('fire')" [class.active]="selectedElement === 'fire'">
+          <img src="/assets/icons/Fire.png" alt="Fire">
+        </button>
+
+        <button type="button" (click)="filterElement('ice')" [class.active]="selectedElement === 'ice'">
+          <img src="/assets/icons/Ice.png" alt="Ice">
+        </button>
+
+        <button type="button" (click)="filterElement('electric')" [class.active]="selectedElement === 'electric'">
+          <img src="/assets/icons/Electric.png" alt="Electric">
+        </button>
+
+        <button type="button" (click)="filterElement('physical')" [class.active]="selectedElement === 'physical'">
+          <img src="/assets/icons/Physical.png" alt="Physical">
+        </button>
+
+        <button type="button" (click)="filterElement('ether')" [class.active]="selectedElement === 'ether'">
+          <img src="/assets/icons/Ether.png" alt="Ether">
+        </button>
+
+      </div>
+    </div>
+
+    <div class="character-flex" style="display: grid; grid-template-columns: repeat(6,0.16fr);">
+      <div class="character-card fade-card" *ngFor="let character of filteredCharacters; let i = index"
+        [style.animation-delay.ms]="i * 80"
+        (click)="openCharacter(character)">
+        <div class="corner-icons">
+          <div class="img-container">
+            <div class="element-icon">
+              <img [src]="character.elementIcon" [alt]="character.element" />
+            </div>
+            <div class="role-icon">
+              <img [src]="character.roleIcon" [alt]="character.role" />
+            </div>
+          </div>
+        </div>
+
+        <img [src]="character.image" [alt]="character.name" />
+
+        <div class="rank">
+          <img [src]="'/assets/icons/' + character.rank + ' Rank.png'" alt="Rank Icon" />
+        </div>
+
+        <h3>{{ character.name }}</h3>
+      </div>
     </div>
   </div>
 
-  <div class="character-grid">
-    <article
-      class="character-card"
-      *ngFor="let character of filteredCharacters"
-    >
-      <div class="corner-icons">
-        <span>{{ character.element }}</span>
-        <span>{{ character.role }}</span>
-      </div>
-
-      <img [src]="character.image" [alt]="character.name" />
-
-      <div class="rank" [class.rank-a]="character.rank === 'A'">
-        {{ character.rank }}
-      </div>
-
-      <h3>{{ character.name }}</h3>
-    </article>
-  </div>
 </section>

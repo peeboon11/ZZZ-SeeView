@@ -1,0 +1,163 @@
+<section class="character-detail-page">
+  <img class="background-image" src="/assets/backgrounds/ZZZBG3.jpeg" alt="Background" />
+
+  <div class="overlay"></div>
+
+  <div class="container page-enter">
+
+    <div class="hero-layout">
+
+      <!-- LEFT -->
+      <div class="character-image-panel fade-item delay-1">
+        <img class="character-image" [src]="character?.image" [alt]="character?.name" />
+
+        <div class="rank-badge">
+          <img [src]="character?.rankIcon" [alt]="character?.rank + ' Rank'" />
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="character-info-panel  fade-item delay-2">
+
+        <h1>{{ character?.name }}</h1>
+        <h3>{{ character?.fullName }}</h3>
+
+        <div class="tags">
+          <div class="tag">
+            <img [src]="character?.elementIcon" [alt]="character?.element" /><label>{{ character?.element }}</label>
+          </div>
+          <div class="tag">
+            <img [src]="character?.roleIcon" [alt]="character?.role" /><label>{{ character?.role }}</label>
+          </div>
+        </div>
+
+        <div class="stats-card">
+
+          <div class="stat-header">
+            <span>Level</span>
+            <span>60</span>
+          </div>
+
+          <!-- <input class="level-slider" type="range" min="1" max="60" value="60" /> -->
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconHpMax.png" alt="HP Icon" />
+              <span>HP</span>
+            </div>
+
+            <span>{{ character?.stats.hp }}</span>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconAttack.png" alt="ATK Icon" />
+              <span>ATK</span>
+            </div>
+            <span>{{ character?.stats.atk }}</span>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconDef.png" alt="DEF Icon" />
+              <span>DEF</span>
+            </div>
+            <span>{{ character?.stats.def }}</span>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconBreakStun.png" alt="Impact Icon" />
+              <span>Impact</span>
+            </div>
+            <span>{{ character?.stats.impact }}</span>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconCrit.png" alt="CRIT Rate Icon" />
+              <span>CRIT Rate</span>
+            </div>
+            <span>{{ character?.stats.critRate }}</span>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconCritDam.png" alt="CRIT DMG Icon" />
+              <span>CRIT DMG</span>
+            </div>
+            <span>{{ character?.stats.critDmg }}</span>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconElementAbnormalPower.png" alt="Anomaly Mastery Icon" />
+              <span>Anomaly Mastery</span>
+            </div>
+            <span>{{ character?.stats.anomalyMastery }}</span>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconElementMystery.png" alt="Anomaly Proficiency Icon" />
+              <span>Anomaly Proficiency</span>
+            </div>
+            <span>{{ character?.stats.anomalyProficiency }}</span>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconPenRatio.png" alt="PEN Ratio Icon" />
+              <span>PEN Ratio</span>
+            </div>
+            <span>{{ character?.stats.penetration }}</span>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <img src="/assets/Icon/IconSpRecover.png" alt="Energy Regen Icon" />
+              <span>Energy Regen</span>
+            </div>
+            <span>{{ character?.stats.energyRegen }}</span>
+          </div>
+        </div>
+
+
+
+      </div>
+
+    </div>
+    <!-- Ascension Materials -->
+    <section class="materials-section  fade-item delay-3">
+      <h2>วัสดุการเลื่อนขั้น</h2>
+
+      <div class="materials-grid">
+        <div class="material-card" *ngFor="let material of character?.stats.ascensionMaterials; let i = index"
+          [style.animation-delay.ms]="500 + i * 90">
+          <div class="material-main">
+            <div class="material-item">
+              <img [src]="material.moneyIcon" alt="Denny" />
+              <div>
+                <strong>Denny</strong>
+                <span>{{ material.money }}</span>
+              </div>
+            </div>
+
+            <div class="material-item">
+              <img [src]="material.itemIcon" />
+              <div>
+                <strong>{{ material.itemName }}</strong>
+                <span>{{ material.amount }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="material-level">
+            Lv. {{ material.level }}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</section>
